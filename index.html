@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FocusLock">
+<title>FocusLock</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#15171d;--panel2:#1d2028;--line:rgba(255,255,255,.075);--muted:#9297a3;--text:#f5f6f8;--blue:#8eb8ff;--green:#73d69a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202a3a 0%,transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+.app{max-width:520px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 24px}.brand{font-size:27px;font-weight:720;letter-spacing:-1.1px}.brand span{color:var(--blue)}.status{font-size:10px;letter-spacing:1px;color:var(--muted);background:#20232b;border:1px solid var(--line);padding:8px 10px;border-radius:20px}
+h1{font-size:14px;letter-spacing:1.5px;color:var(--muted);font-weight:650;margin:8px 2px 13px}.hero{background:linear-gradient(145deg,#1c2635,#151922 65%);border:1px solid rgba(160,190,235,.13);border-radius:27px;padding:24px 18px 21px;box-shadow:0 18px 55px #0005;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:1.8px;color:#aab8ca;font-weight:650}.state{font-size:39px;font-weight:750;letter-spacing:-1.5px;margin:13px 0 2px}.state.on{color:var(--green)}.sub{font-size:13px;color:#aab0bb}
+.toggle{margin:22px auto 15px;width:86px;height:48px;border:0;border-radius:30px;background:#414651;padding:4px;display:block;cursor:pointer;transition:.2s}.toggle:before{content:"";display:block;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0005;transition:.22s}.toggle.active{background:#45bd79}.toggle.active:before{transform:translateX(38px)}
+.timer{font-size:30px;font-weight:650;letter-spacing:1px;margin-top:8px;font-variant-numeric:tabular-nums}.timerlabel{font-size:12px;color:var(--muted);margin-top:2px}.notice{font-size:12px;color:#c3c9d3;background:#ffffff09;border-radius:12px;padding:11px;margin-top:18px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 22px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}.mini .k{font-size:10px;color:var(--muted);margin-bottom:7px}.mini .v{font-size:16px;font-weight:650;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:16px;margin:12px 0;min-width:0}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.cardhead h2{font-size:16px;margin:0;font-weight:680}.hint{font-size:11px;color:var(--muted);line-height:1.5}.pill{font-size:10px;color:var(--blue);background:#8eb8ff18;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.rowlabel{font-size:13px;min-width:0}.row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+select,input[type=time],input[type=text]{background:#252933;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 9px;font:inherit;font-size:13px;min-width:0;max-width:100%}
+button.action{background:#e8eef8;color:#151922;border:0;border-radius:13px;padding:12px 15px;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:12px}
+button.secondary{background:#272c36;color:#e8edf5}
+input[type=checkbox]{width:20px;height:20px;accent-color:#8eb8ff;flex:none}
+.app-add{display:flex;gap:8px;margin-top:13px}.app-add input{flex:1;width:100%}.app-add button{border:0;border-radius:11px;background:#303b4e;color:#dce8fa;padding:0 15px;font-weight:700}
+.app-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.app-chip{display:flex;align-items:center;gap:8px;background:#263348;border:1px solid #8eb8ff55;border-radius:20px;padding:7px 9px;font-size:12px}.app-chip button{border:0;background:transparent;color:#ff9999;font-size:16px;padding:0 1px}
+.schedule-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.schedule-fields .field{min-width:0}.schedule-fields .field input{width:80%;min-width:0;max-width:none}.field{min-width:0}.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}.field input{width:100%;display:block}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}.day{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:8px 3px;font-size:11px;color:#dce0e8}.day input{width:15px;height:15px}
+.saved-list{display:flex;flex-direction:column;gap:9px;margin-top:13px}.saved{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}.savedtop{display:flex;align-items:center;justify-content:space-between;gap:9px}.savedname{font-size:13px;font-weight:650;overflow-wrap:anywhere}.savedmeta{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}.savedactions{display:flex;align-items:center;gap:10px;flex:none}.delete{border:0;background:transparent;color:var(--red);font-size:20px;padding:2px 5px;line-height:1}.empty{font-size:12px;color:var(--muted);padding:12px 2px;text-align:center;background:#ffffff05;border-radius:12px;margin-top:12px}
+.footer{text-align:center;color:#747b88;font-size:10px;line-height:1.5;padding:20px 10px 8px}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#edf2fa;color:#111722;padding:11px 16px;border-radius:20px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:calc(100vw - 30px);overflow:hidden;text-overflow:ellipsis}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:360px){body{padding-left:12px;padding-right:12px}.card{padding:13px}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.day{font-size:10px}}
+@media(min-width:520px){body{padding-top:25px}.hero{padding:30px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand">Focus<span>Lock</span></div><div class="status">APERÇU WEB</div></header>
+<h1>MODE CONCENTRATION</h1>
+<section class="hero">
+  <div class="eyebrow">ÉTAT DU BLOCAGE</div><div class="state" id="state">DÉSACTIVÉ</div>
+  <div class="sub" id="stateSub">Tes applications restent accessibles</div>
+  <button class="toggle" id="toggle" aria-label="Activer ou désactiver le mode" aria-pressed="false"></button>
+  <div class="timer" id="timer">00:00:00</div><div class="timerlabel" id="timerLabel">Aucune session en cours</div>
+  <div class="notice" id="notice">Prototype web : l'activation est simulée. Aucun lancement d'application iPhone n'est bloqué.</div>
+</section>
+<div class="grid">
+  <div class="mini"><div class="k">DURÉE MINIMALE</div><div class="v">15 minutes</div></div>
+  <div class="mini"><div class="k">APPLICATIONS PRÉPARÉES</div><div class="v" id="selectedCount">0 application</div></div>
+</div>
+<section class="card">
+  <div class="cardhead"><h2>Applications à bloquer</h2><span class="pill">Préparation</span></div>
+  <p class="hint"><b>Sélection complète à venir dans l'app iPhone.</b> Safari ne peut pas détecter les applications installées sur ton téléphone. En attendant, tu peux préparer ici ta liste en ajoutant les noms des applications que tu souhaites bloquer.</p>
+  <div class="app-add"><input id="appInput" type="text" maxlength="35" placeholder="Nom d'une application" aria-label="Nom d'une application"><button id="addApp" type="button">Ajouter</button></div>
+  <div class="app-list" id="appList"><div class="empty" id="appEmpty">Aucune application ajoutée pour le moment.</div></div>
+</section>
+<section class="card">
+  <div class="cardhead"><h2>Durée de session</h2><span class="pill">Manuel</span></div>
+  <div class="row"><div class="rowlabel">Temps de blocage</div><select id="duration"><option value="900">15 minutes</option><option value="1800">30 minutes</option><option value="3600" selected>1 heure</option><option value="7200">2 heures</option><option value="14400">4 heures</option><option value="28800">8 heures</option><option value="0">Sans limite</option></select></div>
+  <div class="row"><div class="rowlabel">Délai avant OFF<small>Durée minimale après activation</small></div><strong style="font-size:13px">15 min</strong></div>
+  <button class="action" id="startBtn">Démarrer une session</button>
+</section>
+<section class="card">
+  <div class="cardhead"><h2>Nouvelle programmation</h2><span class="pill">Maximum 7</span></div>
+  <p class="hint">Crée des plages horaires, choisis les jours concernés puis enregistre-les. Chaque programmation pourra être activée, désactivée ou supprimée séparément.</p>
+  <div class="field" style="margin-top:12px"><label for="scheduleName">Nom de la programmation</label><input id="scheduleName" type="text" maxlength="32" placeholder="Ex. Travail, Révisions…" style="width:100%"></div>
+  <div class="schedule-fields">
+    <div class="field"><label for="startTime">Heure de début</label><input id="startTime" type="time" value="09:00"></div>
+    <div class="field"><label for="endTime">Heure de fin</label><input id="endTime" type="time" value="17:00"></div>
+  </div>
+  <div class="days" id="days">
+    <label class="day"><input type="checkbox" value="Lun"> Lun</label>
+    <label class="day"><input type="checkbox" value="Mar"> Mar</label>
+    <label class="day"><input type="checkbox" value="Mer"> Mer</label>
+    <label class="day"><input type="checkbox" value="Jeu"> Jeu</label>
+    <label class="day"><input type="checkbox" value="Ven"> Ven</label>
+    <label class="day"><input type="checkbox" value="Sam"> Sam</label>
+    <label class="day"><input type="checkbox" value="Dim"> Dim</label>
+  </div>
+  <button class="action" id="saveSchedule">Enregistrer cette programmation</button>
+  <div class="hint" id="scheduleLimit" style="margin-top:9px">0 / 7 programmations enregistrées</div>
+</section>
+<section class="card">
+  <div class="cardhead"><h2>Mes programmations</h2><span class="pill" id="scheduleCount">0 / 7</span></div>
+  <p class="hint">Utilise l'interrupteur de chaque ligne pour activer ou suspendre une programmation. La suppression est indépendante.</p>
+  <div class="saved-list" id="savedSchedules"><div class="empty">Aucune programmation enregistrée.</div></div>
+</section>
+<div class="footer">FOCUSLOCK · PROTOTYPE WEB<br>Les programmations sont enregistrées sur cet appareil dans ce navigateur.<br>Le déclenchement automatique en arrière-plan et le blocage réel nécessiteront l'application iOS native.</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const MIN=15*60*1000, MAX_SCHEDULES=7;
+let active=false,startedAt=0,endsAt=0,tick=null,toastTimer=null;
+let appNames=[], schedules=[];
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function persistApps(){localStorage.setItem('fl_apps_v2',JSON.stringify(appNames))}
+function renderApps(){
+ const list=$('appList');list.innerHTML='';
+ if(!appNames.length){list.innerHTML='<div class="empty">Aucune application ajoutée pour le moment.</div>'}
+ appNames.forEach((name,index)=>{
+  const chip=document.createElement('div');chip.className='app-chip';
+  const label=document.createElement('span');label.textContent=name;
+  const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','Supprimer '+name);remove.textContent='×';
+  remove.addEventListener('click',()=>{appNames.splice(index,1);persistApps();renderApps()});
+  chip.append(label,remove);list.append(chip);
+ });
+ $('selectedCount').textContent=appNames.length+' application'+(appNames.length>1?'s':'');
+}
+function addApp(){
+ const value=$('appInput').value.trim();
+ if(!value){toast('Écris le nom d’une application');return}
+ if(appNames.some(x=>x.toLocaleLowerCase()===value.toLocaleLowerCase())){toast('Cette application est déjà dans la liste');return}
+ appNames.push(value);$('appInput').value='';persistApps();renderApps();toast('Application ajoutée à ta liste');
+}
+$('addApp').addEventListener('click',addApp);
+$('appInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addApp()}});
+function fmt(ms){let s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function renderTimer(){
+ if(!active)return;
+ const now=Date.now();
+ if(endsAt&&now>=endsAt){active=false;clearInterval(tick);$('state').textContent='TERMINÉ';$('state').className='state';$('stateSub').textContent='Ta session est terminée';$('toggle').classList.remove('active');$('toggle').setAttribute('aria-pressed','false');$('timer').textContent='00:00:00';$('timerLabel').textContent='Session terminée';$('notice').textContent='Fin automatique de la session. Le prototype web ne bloque pas les applications.';toast('Session terminée');return}
+ $('timer').textContent=endsAt?fmt(endsAt-now):fmt(now-startedAt);$('timerLabel').textContent=endsAt?'Temps restant':'Session sans limite';
+}
+function turnOn(){
+ if(active)return;const duration=Number($('duration').value);active=true;startedAt=Date.now();endsAt=duration?startedAt+duration*1000:0;
+ $('state').textContent='ACTIVÉ';$('state').className='state on';$('stateSub').textContent='Session de concentration en cours';$('toggle').classList.add('active');$('toggle').setAttribute('aria-pressed','true');
+ $('notice').textContent='Mode activé dans le prototype. Le bouton OFF sera disponible après 15 minutes, sauf fin automatique de la session.';
+ renderTimer();tick=setInterval(renderTimer,500);toast('Session démarrée');
+}
+function turnOff(){
+ if(!active)return;const elapsed=Date.now()-startedAt;
+ if(elapsed<MIN){const left=Math.ceil((MIN-elapsed)/60000);toast('Désactivation possible dans '+left+' min');return}
+ active=false;clearInterval(tick);$('state').textContent='DÉSACTIVÉ';$('state').className='state';$('stateSub').textContent='Tes applications restent accessibles';$('toggle').classList.remove('active');$('toggle').setAttribute('aria-pressed','false');$('timer').textContent='00:00:00';$('timerLabel').textContent='Aucune session en cours';$('notice').textContent='Prototype web : l’activation est simulée. Aucun lancement d’application iPhone n’est bloqué.';toast('Session désactivée');
+}
+$('toggle').addEventListener('click',()=>active?turnOff():turnOn());
+$('startBtn').addEventListener('click',()=>active?toast('Une session est déjà en cours'):turnOn());
+function selectedDays(){return [...document.querySelectorAll('#days input:checked')].map(x=>x.value)}
+function saveSchedules(){localStorage.setItem('fl_schedules_v2',JSON.stringify(schedules));renderSchedules()}
+function renderSchedules(){
+ const list=$('savedSchedules');list.innerHTML='';
+ $('scheduleCount').textContent=schedules.length+' / '+MAX_SCHEDULES;$('scheduleLimit').textContent=schedules.length+' / '+MAX_SCHEDULES+' programmations enregistrées';
+ if(!schedules.length){list.innerHTML='<div class="empty">Aucune programmation enregistrée.</div>';return}
+ schedules.forEach(item=>{
+  const card=document.createElement('div');card.className='saved';
+  const top=document.createElement('div');top.className='savedtop';
+  const name=document.createElement('div');name.className='savedname';name.textContent=item.name;
+  const actions=document.createElement('div');actions.className='savedactions';
+  const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=item.enabled;toggle.setAttribute('aria-label','Activer '+item.name);
+  toggle.addEventListener('change',()=>{item.enabled=toggle.checked;saveSchedules();toast(item.enabled?'Programmation activée':'Programmation désactivée')});
+  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.setAttribute('aria-label','Supprimer '+item.name);
+  del.addEventListener('click',()=>{schedules=schedules.filter(s=>s.id!==item.id);saveSchedules();toast('Programmation supprimée')});
+  actions.append(toggle,del);top.append(name,actions);
+  const meta=document.createElement('div');meta.className='savedmeta';meta.textContent=item.start+' → '+item.end+' · '+item.days.join(', ');
+  card.append(top,meta);list.append(card);
+ });
+}
+$('saveSchedule').addEventListener('click',()=>{
+ if(schedules.length>=MAX_SCHEDULES){toast('Maximum de 7 programmations atteint');return}
+ const start=$('startTime').value,end=$('endTime').value;
+ if(!start||!end){toast('Choisis une heure de début et de fin');return}
+ if(start===end){toast('Les heures de début et de fin doivent être différentes');return}
+ const days=selectedDays();
+ if(!days.length){toast('Choisis au moins un jour');return}
+ const name=$('scheduleName').value.trim()||'Programmation '+(schedules.length+1);
+ schedules.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,start,end,days,enabled:true});
+ saveSchedules();$('scheduleName').value='';toast('Programmation enregistrée');
+});
+function load(){
+ try{appNames=JSON.parse(localStorage.getItem('fl_apps_v2')||'[]');if(!Array.isArray(appNames))appNames=[]}catch(e){appNames=[]}
+ try{schedules=JSON.parse(localStorage.getItem('fl_schedules_v2')||'[]');if(!Array.isArray(schedules))schedules=[];schedules=schedules.slice(0,MAX_SCHEDULES)}catch(e){schedules=[]}
+ const d=localStorage.getItem('fl_duration');if(d)$('duration').value=d;
+ renderApps();renderSchedules();
+}
+$('duration').addEventListener('change',()=>localStorage.setItem('fl_duration',$('duration').value));
+load();
+</script>
+</body>
+</html>
